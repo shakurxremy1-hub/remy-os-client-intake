@@ -134,18 +134,18 @@
 <script>
 (function(){
   var form=document.getElementById('intake');
-  var ENDPOINT='https://formsubmit.co/ajax/shakur@opmventuresllc.com';
+  var ENDPOINT='https://hooks.opmventuresllc.com/intake';
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var hp=form.querySelector('[name="_honey"]'); if(hp && hp.value) return;
     var btn=form.querySelector('button'); var orig=btn.textContent;
-    var payload={_subject:'[Client intake] '+(form.business_name.value||'new client'),_template:'table',page:location.href};
-    new FormData(form).forEach(function(v,k){ if(k!=='_honey') payload[k]=v; });
+    var payload={page:location.href};
+    new FormData(form).forEach(function(v,k){ payload[k]=v; });
     btn.disabled=true; btn.textContent='Sending…';
-    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
-      .then(function(r){return r.json().catch(function(){return{};});})
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){return r.ok ? r.json().catch(function(){return{ok:true};}) : Promise.reject(r.status);})
       .then(function(res){
-        if(res && (res.success===true||res.success==='true')){
+        if(res && res.ok!==false){
           form.style.display='none';
           document.getElementById('done').style.display='block';
           window.scrollTo({top:0,behavior:'smooth'});
