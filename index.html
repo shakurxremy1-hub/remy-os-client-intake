@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Client Intake — REMY OS Client Systems</title>
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0a0b0a;--panel:#141614;--ink:#e8ece6;--dim:#9aa39a;--line:rgba(232,236,230,.14);--acid:#c6f24e;
+    --ff-d:"Space Grotesk",sans-serif;--ff-b:"Inter",sans-serif;--ff-m:"JetBrains Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--ff-b);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:660px;margin:0 auto;padding:clamp(40px,8vw,80px) 20px}
+  .kick{font-family:var(--ff-m);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--acid);margin-bottom:14px}
+  h1{font-family:var(--ff-d);font-weight:600;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.05;letter-spacing:-.02em}
+  .sub{color:var(--dim);margin-top:14px}
+  form{margin-top:40px;display:flex;flex-direction:column;gap:22px}
+  label{display:block;font-size:13px;font-weight:600;letter-spacing:.02em;margin-bottom:8px}
+  label .req{color:var(--acid)}
+  input,select,textarea{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--ink);font-family:var(--ff-b);font-size:15px;padding:13px 14px;border-radius:3px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acid)}
+  textarea{min-height:96px;resize:vertical}
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+  .hp{position:absolute;left:-9999px}
+  button{font-family:var(--ff-m);font-size:12px;letter-spacing:.16em;text-transform:uppercase;background:var(--acid);color:#0a0b0a;border:0;padding:16px;border-radius:3px;cursor:pointer;font-weight:500;transition:transform .15s}
+  button:hover{transform:translateY(-2px)}
+  button:disabled{opacity:.6;cursor:default;transform:none}
+  .note{font-family:var(--ff-m);font-size:12px;color:var(--dim);margin-top:6px}
+  .done{display:none;background:var(--panel);border:1px solid var(--acid);border-radius:3px;padding:28px;margin-top:40px}
+  .done h2{font-family:var(--ff-d);font-size:1.3rem;margin-bottom:10px}
+  .done p{color:var(--dim);font-size:14.5px}
+  footer{color:var(--dim);font-family:var(--ff-m);font-size:11px;margin-top:48px;border-top:1px solid var(--line);padding-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kick">REMY OS · Client Systems</div>
+  <h1>Client intake</h1>
+  <p class="sub">Five minutes. This is what we work from on the kickoff call — the more real detail, the faster the build.</p>
+
+  <form id="intake">
+    <div>
+      <label>Business name <span class="req">*</span></label>
+      <input type="text" name="business_name" required />
+    </div>
+    <div>
+      <label>Your name <span class="req">*</span></label>
+      <input type="text" name="your_name" required />
+    </div>
+    <div>
+      <label>Email <span class="req">*</span></label>
+      <input type="email" name="email" required />
+    </div>
+    <div>
+      <label>Phone</label>
+      <input type="tel" name="phone" />
+    </div>
+    <div>
+      <label>Current website (if any)</label>
+      <input type="text" name="current_website" placeholder="https://" />
+    </div>
+    <div>
+      <label>Which package did you buy? <span class="req">*</span></label>
+      <select name="package" required>
+        <option value="">Select…</option>
+        <option>Foundation</option>
+        <option>Growth</option>
+        <option>Scale &amp; Fund</option>
+        <option>Partner</option>
+        <option>Not sure yet</option>
+      </select>
+    </div>
+    <div>
+      <label>What does your business sell or do? <span class="req">*</span></label>
+      <textarea name="what_you_do" required placeholder="Services, who buys them, what you charge, what makes you different."></textarea>
+    </div>
+    <div>
+      <label>Roughly, monthly revenue</label>
+      <select name="monthly_revenue">
+        <option value="">Prefer not to say</option>
+        <option>Under $10k</option>
+        <option>$10k–$25k</option>
+        <option>$25k–$75k</option>
+        <option>$75k–$200k</option>
+        <option>$200k+</option>
+      </select>
+    </div>
+    <div>
+      <label>Primary goal <span class="req">*</span></label>
+      <select name="primary_goal" required>
+        <option value="">Select…</option>
+        <option>More leads / phone calls</option>
+        <option>Launch a new offer or location</option>
+        <option>Get the business fundable</option>
+        <option>All of the above</option>
+      </select>
+    </div>
+    <div>
+      <label>Service area &amp; target customers</label>
+      <input type="text" name="service_area" placeholder="e.g. San Antonio metro, homeowners 35–65" />
+    </div>
+    <div>
+      <label>Do you have brand assets ready? (logo, photos, copy)</label>
+      <select name="assets">
+        <option value="">Select…</option>
+        <option>Yes — logo, photos, and copy</option>
+        <option>Some of it</option>
+        <option>No — need help with this</option>
+      </select>
+    </div>
+    <div>
+      <label>Anything I should see first?</label>
+      <textarea name="notes" placeholder="Competitors you like, deadlines, past agencies, what didn't work before."></textarea>
+    </div>
+
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <button type="submit">Submit intake</button>
+    <div class="note">Goes straight to Shakur. Nothing is shared.</div>
+  </form>
+
+  <div class="done" id="done">
+    <h2>Got it.</h2>
+    <p>Your intake is in. If you haven't booked the kickoff call yet, do that next — the link is in your welcome email. Anything urgent: text 646-688-3442.</p>
+  </div>
+
+  <footer>REMY OS Client Systems · operated by OPM VENTURES LLC · shakur@opmventuresllc.com</footer>
+</div>
+
+<script>
+(function(){
+  var form=document.getElementById('intake');
+  var ENDPOINT='https://formsubmit.co/ajax/shakur@opmventuresllc.com';
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var hp=form.querySelector('[name="_honey"]'); if(hp && hp.value) return;
+    var btn=form.querySelector('button'); var orig=btn.textContent;
+    var payload={_subject:'[Client intake] '+(form.business_name.value||'new client'),_template:'table',page:location.href};
+    new FormData(form).forEach(function(v,k){ if(k!=='_honey') payload[k]=v; });
+    btn.disabled=true; btn.textContent='Sending…';
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){return r.json().catch(function(){return{};});})
+      .then(function(res){
+        if(res && (res.success===true||res.success==='true')){
+          form.style.display='none';
+          document.getElementById('done').style.display='block';
+          window.scrollTo({top:0,behavior:'smooth'});
+        } else { throw new Error('x'); }
+      })
+      .catch(function(){
+        btn.disabled=false; btn.textContent=orig;
+        var n=form.querySelector('.note');
+        n.textContent="That didn't send — email it to shakur@opmventuresllc.com or text 646-688-3442.";
+      });
+  });
+})();
+</script>
+</body>
+</html>
